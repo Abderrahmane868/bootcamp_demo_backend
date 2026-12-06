@@ -25,7 +25,7 @@ async def signup(user: UserSignup, _: None, response: Response, db: AsyncSession
     )
     response.set_cookie(
         key="token",
-        samesite="none",
+        samesite="none" if settings.environment == "prod" else "lax",
         expires=datetime.now(UTC) + timedelta(minutes=settings.session_age),
         httponly=True,
         secure=True if settings.environment == "prod" else False,
@@ -60,7 +60,7 @@ async def login(user: UserLogin, response: Response, db: AsyncSession):
     )
     response.set_cookie(
         key="token",
-        samesite="none",
+        samesite="none" if settings.environment == "prod" else "lax",
         expires=datetime.now(UTC) + timedelta(minutes=settings.session_age),
         httponly=True,
         secure=True if settings.environment == "prod" else False,
